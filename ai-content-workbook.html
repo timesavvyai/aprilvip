@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Workbook — Time-Savvy Mom Lounge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #1E0A36;
+    --purple-mid: #3D1166;
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --fuchsia: #C2185B;
+    --fuchsia-light: #F50057;
+    --white: #FFFFFF;
+    --muted: rgba(255,255,255,0.6);
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--purple);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0D0020 0%, #1E0A36 40%, #3D1166 70%, #0D0020 100%);
+    padding: 50px 30px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(194,24,91,0.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--fuchsia);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 48px);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .script {
+    font-family: 'Dancing Script', cursive;
+    color: var(--fuchsia-light);
+    font-size: clamp(20px, 4vw, 38px);
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 12px 0 25px;
+  }
+
+  .hero-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    background: #0D0020;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.35);
+    color: rgba(255,255,255,0.65);
+    padding: 7px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--gold);
+    color: var(--purple);
+    border-color: var(--gold);
+  }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(61,17,102,0.6), rgba(30,10,54,0.8));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(194,24,91,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-label {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .prompt-box {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(194,24,91,0.4);
+    border-left: 3px solid var(--fuchsia);
+    border-radius: 3px;
+    padding: 20px;
+    margin: 14px 0;
+    position: relative;
+  }
+
+  .prompt-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--fuchsia-light);
+    margin-bottom: 10px;
+  }
+
+  .prompt-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+  }
+
+  .placeholder {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .example-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 3px;
+    padding: 18px 20px;
+    margin: 10px 0 16px;
+  }
+
+  .example-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .example-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .copy-btn {
+    display: inline-block;
+    margin-top: 12px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .copy-btn:hover { background: var(--gold); color: var(--purple); }
+  .copy-btn.copied { background: #2ecc71; border-color: #2ecc71; color: white; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    margin: 12px 0;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    background: var(--fuchsia);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  .step-text strong { color: var(--gold-light); }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .compare-table th {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 11px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .info-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+
+  .info-box strong { color: var(--gold-light); }
+
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .share-card {
+    background: linear-gradient(135deg, rgba(61,17,102,0.5), rgba(30,10,54,0.7));
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .share-card-icon { font-size: 22px; margin-bottom: 8px; }
+  .share-card h4 { color: var(--gold-light); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .share-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .badge-free { background: rgba(46,204,113,0.2); color: #2ecc71; }
+  .badge-easy { background: rgba(194,24,91,0.2); color: var(--fuchsia-light); }
+  .badge-best { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 22px 0;
+  }
+
+  .tagline {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin-top: 40px;
+  }
+
+  .tagline p {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .tagline small {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .checklist { list-style: none; margin: 12px 0; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+  .checklist li::before { content: '✦'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+  .write-box {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 3px;
+    padding: 14px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    margin-top: 10px;
+    min-height: 80px;
+  }
+
+  .write-box:focus {
+    outline: none;
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .write-box::placeholder { color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 30px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">💎 VIP Day Workbook</div>
+  <h1>Your AI Content Toolkit<br><span class="script">Use this every single week</span></h1>
+  <p class="hero-sub">Time-Savvy Mom Lounge</p>
+  <div class="hero-pills">
+    <div class="pill">Brief AI Like a Pro</div>
+    <div class="pill">Build Digital Products</div>
+    <div class="pill">Weekly Content System</div>
+    <div class="pill">Prompt Templates</div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('brief', this)">Brief AI</button>
+  <button class="nav-btn" onclick="showSection('build', this)">Build a Product</button>
+  <button class="nav-btn" onclick="showSection('share', this)">Share It</button>
+  <button class="nav-btn" onclick="showSection('content', this)">Content System</button>
+  <button class="nav-btn" onclick="showSection('createit', this)">Create It</button>
+  <button class="nav-btn" onclick="showSection('hotseats', this)">Hot Seat Fix</button>
+  <button class="nav-btn" onclick="showSection('allprompts', this)">All Prompts</button>
+</div>
+
+<div class="content">
+
+  <!-- BRIEF AI -->
+  <div class="section active" id="brief">
+    <div class="section-header">
+      <h2>Brief AI Like a Pro</h2>
+      <p>The reason AI gives you generic output is because it got a generic input. Your brief is everything. Use this formula every time you need content.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Brief Formula</div>
+      <h3>What to include in every prompt</h3>
+      <p>Every strong AI prompt answers these five things. Skip one and the output gets worse. Include all five and it sounds like you wrote it yourself.</p>
+
+      <ul class="checklist">
+        <li><strong style="color:var(--gold-light);margin-right:6px">WHO</strong> you're talking to — be specific about your ideal client</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">HOW</strong> you want her to feel after reading it</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">WHAT</strong> you want her to do — your CTA</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">YOUR VOICE</strong> — describe your tone in 3 words or less</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">FORMAT</strong> — tell it exactly what you want back</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Weak vs Strong</div>
+      <h3>See the difference</h3>
+
+      <div class="prompt-box" style="border-left-color:#e74c3c; border-color:rgba(231,76,60,0.4)">
+        <div class="prompt-label" style="color:#e74c3c">❌ Weak Prompt — Don't do this</div>
+        <div class="prompt-text">"Write me a caption about time management."</div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-label">✅ Strong Prompt — Do this instead</div>
+        <div class="prompt-text">"Write me an Instagram caption for <span class="placeholder">[WHO: your ideal client]</span> who feel <span class="placeholder">[PROBLEM they have]</span>. I want her to feel <span class="placeholder">[EMOTION]</span> and then <span class="placeholder">[CTA]</span>. My voice is <span class="placeholder">[YOUR TONE in 3 words]</span>. Give me 3 options — one short, one medium, one story."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Write me an Instagram caption for [WHO: your ideal client] who feel [PROBLEM they have]. I want her to feel [EMOTION] and then [CTA]. My voice is [YOUR TONE in 3 words]. Give me 3 options — one short, one medium, one story.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Write me an Instagram caption for ambitious moms in business who feel overwhelmed and behind on their goals. I want her to feel seen and then comment LOUNGE. My voice is direct, warm, and a little sassy. Give me 3 options — one short, one medium, one story."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Claude vs ChatGPT</div>
+      <h3>Know which tool to use when</h3>
+      <p>Both tools work. They just work better for different things. Stop using one for everything and start using the right one for the job.</p>
+
+      <table class="compare-table">
+        <tr>
+          <th>Use ChatGPT for</th>
+          <th>Use Claude for</th>
+        </tr>
+        <tr><td>Quick brainstorming and lists</td><td>Longer, nuanced content</td></tr>
+        <tr><td>Fast simple tasks</td><td>Following complex instructions</td></tr>
+        <tr><td>Image generation</td><td>Writing in your specific voice</td></tr>
+        <tr><td>Quick searches</td><td>Strategy and thinking through ideas</td></tr>
+        <tr><td>Casual quick outputs</td><td>Building documents, frameworks, and digital products</td></tr>
+      </table>
+
+      <div class="info-box">
+        <strong>The rule:</strong> The prompt matters more than the tool. A strong brief in either one beats a weak brief in both. Start with the formula above and use whichever tool you have open.
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILD A PRODUCT -->
+  <div class="section" id="build">
+    <div class="section-header">
+      <h2>Build a Digital Product with Claude</h2>
+      <p>You can build a fully designed, interactive digital product in under 5 minutes using Claude Artifacts. No designer. No Canva spiral. No tech skills needed.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">What is an Artifact?</div>
+      <h3>Claude builds it and you can share it</h3>
+      <p>When you ask Claude to build something in HTML, it creates a live interactive file right inside the chat. You can click it, use it, copy the code, and put it on the internet with a permanent link — all for free.</p>
+
+      <div class="info-box">
+        <strong>What you can build:</strong> Interactive checklists · PDF guides · Mini tools · Resource pages · Calculators · Trackers · Lead magnets · Paid products
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step by Step</div>
+      <h3>How to build your first digital product</h3>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Open <strong>claude.ai</strong> in your browser</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Use the <strong>Build Prompt</strong> below — fill in your topic, audience, and branding</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Watch it <strong>build live</strong> in the Artifact panel — click around and test it</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">Use the <strong>Refine Prompt</strong> to tweak colors, layout, or content</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">Click the <strong>three dots on the Artifact → Copy Code</strong> — that's your HTML file</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">Go to the <strong>Share It tab</strong> in this workbook to put it online</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Build Prompt</div>
+      <h3>Use this to build your product</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Your Build Prompt — Fill In the Blanks</div>
+        <div class="prompt-text">"Create a beautiful interactive HTML <span class="placeholder">[checklist / guide / resource / tracker]</span> called <span class="placeholder">[name of your product]</span> for <span class="placeholder">[your audience]</span>. Include <span class="placeholder">[number]</span> <span class="placeholder">[prompts / tips / steps / questions]</span> to help them <span class="placeholder">[result they get]</span>. Make it visually stunning — <span class="placeholder">[your colors and style]</span>. Add <span class="placeholder">[interactive elements — checkboxes / progress bar / inputs]</span>. Include a footer that says <span class="placeholder">[your name and brand]</span>."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Create a beautiful interactive HTML [checklist / guide / resource / tracker] called [name of your product] for [your audience]. Include [number] [prompts / tips / steps / questions] to help them [result they get]. Make it visually stunning — [your colors and style]. Add [interactive elements — checkboxes / progress bar / inputs]. Include a footer that says [your name and brand].')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Create a beautiful interactive HTML checklist called The 5-Minute Morning Brain Dump for busy moms in business. Include 5 AI prompts they can use every morning to clear their head and prioritize their day. Make it visually stunning — deep purple background, gold text, clean and luxe. Add clickable checkboxes and a gold progress bar. Include a footer that says Time-Savvy Mom Lounge."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Refine Prompt</div>
+      <h3>Tweak it until it's exactly right</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Use This After Your First Build</div>
+        <div class="prompt-text">"Make the design more <span class="placeholder">[luxe / minimal / bold / colorful]</span>. Change the <span class="placeholder">[colors / layout / font / section]</span> to <span class="placeholder">[what you want instead]</span>. Add <span class="placeholder">[anything new you want]</span>."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Make the design more [luxe / minimal / bold / colorful]. Change the [colors / layout / font / section] to [what you want instead]. Add [anything new you want].')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Make the design more luxe and rockstar. Add a gold leopard print accent in the corner, make the title bigger and bolder, and add a progress tracker at the top that fills in gold as each box is checked."</div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px">
+        <strong>Keep refining.</strong> You can go back and forth with Claude as many times as you need. Each follow-up prompt makes it better. You're not locked into the first version.
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE IT -->
+  <div class="section" id="share">
+    <div class="section-header">
+      <h2>Share Your Digital Product</h2>
+      <p>Once you've built it, here's how to get it on the internet so it works for you 24/7. Pick the option that works best for you right now.</p>
+    </div>
+
+    <div class="share-grid">
+      <div class="share-card">
+        <div class="share-card-icon">⭐</div>
+        <span class="badge badge-free">Free + Permanent</span>
+        <h4>GitHub Pages</h4>
+        <p>Best option. Free permanent link that never expires. Perfect for lead magnets and resources you want to last.</p>
+      </div>
+      <div class="share-card">
+        <div class="share-card-icon">🎨</div>
+        <span class="badge badge-easy">Easiest</span>
+        <h4>Carrd.co</h4>
+        <p>No code needed. Paste and publish in under 2 minutes. Free plan available. Great for quick sharing.</p>
+      </div>
+      <div class="share-card">
+        <div class="share-card-icon">📄</div>
+        <span class="badge badge-easy">Quickest</span>
+        <h4>Google Drive PDF</h4>
+        <p>Turn your artifact into a PDF in under 60 seconds. Upload to Drive and share the link anywhere.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">GitHub Pages — Full Walkthrough</div>
+      <h3>Get a free permanent link in under 5 minutes</h3>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Go to <strong>github.com</strong> and create a free account</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Click <strong>New Repository</strong> — give it a simple name like <em>morning-brain-dump</em></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Click <strong>Add File → Create New File</strong> — name it exactly <strong>index.html</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Paste your Claude artifact code</strong> into the file — the code you copied from the three dots menu</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">Click <strong>Commit Changes</strong> — green button at the bottom</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">Go to <strong>Settings → Pages → Select Main Branch → Save</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-text">GitHub gives you a <strong>live link</strong> — share it in your bio, emails, and posts. It never expires.</div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Your link will look like this</div>
+        <div class="example-text">yourusername.github.io/morning-brain-dump</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Use it as a lead magnet:</strong> Drive traffic to the link from your social posts. Every person who uses it is a potential client or customer.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Google Drive PDF — Full Walkthrough</div>
+      <h3>Turn your artifact into a PDF in under 60 seconds</h3>
+      <p style="margin-bottom:16px">This works best for static content like checklists, guides, and prompt sheets — anything that doesn't need to be clicked or interactive.</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Open your Claude artifact so it's visible on your screen</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">On a Mac: press <strong>Command + P</strong> — on PC: press <strong>Ctrl + P</strong> to open the print dialog</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Where it says Destination or Printer — click <strong>Save as PDF</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">Click <strong>Save</strong> — your PDF downloads to your computer</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">Go to <strong>drive.google.com</strong> — click <strong>New → File Upload</strong> — upload your PDF</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">Right click the file → <strong>Share → Anyone with the link → Copy link</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-text"><strong>Share that link</strong> in your posts, emails, bio, or DMs. Anyone can open and download it.</div>
+      </div>
+
+      <div class="info-box">
+        <strong>On mobile?</strong> Open the artifact in your browser, tap the share icon, and select Print → Save as PDF. Same result, works on iPhone and Android.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Carrd.co — Full Walkthrough</div>
+      <h3>Publish a live page with no code in under 2 minutes</h3>
+      <p style="margin-bottom:16px">Carrd is perfect when you want your product to live at its own clean URL — great for lead magnets, freebies, and simple resource pages.</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Go to <strong>carrd.co</strong> and create a free account</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Click <strong>Build Your Site</strong> → choose <strong>A Basic Site</strong> → select <strong>Blank</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Click the <strong>+ button</strong> to add a new element → scroll down and choose <strong>Embed</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">In the Embed box — change the type to <strong>Code</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text"><strong>Paste your Claude artifact HTML code</strong> into the code field</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">Click <strong>Done</strong> — then click <strong>Publish</strong> in the top right corner</div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-text">Carrd gives you a <strong>free yourname.carrd.co link</strong> — share it anywhere</div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Your link will look like this</div>
+        <div class="example-text">yourname.carrd.co</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Want a custom domain?</strong> Carrd's Pro plan is $19/year and lets you connect your own domain name. Worth it if you plan to use it as a permanent lead magnet page.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT SYSTEM -->
+  <div class="section" id="content">
+    <div class="section-header">
+      <h2>Your Reusable Weekly Content System</h2>
+      <p>Four steps. One topic. A full week of content across every platform — without starting from scratch.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Framework at a Glance</div>
+      <h3>Do these four steps every week in order</h3>
+      <ul class="checklist">
+        <li><strong style="color:var(--gold-light);margin-right:6px">Step 1</strong> Get clear on WHO you're talking to this week</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">Step 2</strong> Pick your mother content topic — the one idea everything comes from</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">Step 3</strong> Build the weekly content framework — 5 days, every platform</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">Step 4</strong> Build the repurpose kit — reels, carousels, email, stories</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>The weekly content days:</strong> Monday = Educational · Tuesday = Story · Wednesday = Engagement · Thursday = Sell · Friday = Win or Behind the Scenes
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 1 — Get Clear on WHO</div>
+      <h3>Define your person before you create anything</h3>
+      <p>Content that tries to talk to everyone talks to no one. Spend 2 minutes getting specific before you write a single word. This is what makes your content feel like it was written just for her.</p>
+
+      <div class="prompt-box">
+        <div class="prompt-label">WHO Clarity Prompt</div>
+        <div class="prompt-text">"Help me get clear on who I'm talking to this week.<br><br>My business: <span class="placeholder">[what you do]</span><br>Who I help: <span class="placeholder">[describe]</span><br>What I sell: <span class="placeholder">[offer]</span><br>This week's focus: <span class="placeholder">[topic or offer]</span><br><br>Give me:<br>1) A one-liner: I help ___ who want ___ but ___<br>2) 3 pain points they feel RIGHT NOW this week<br>3) 3 desires they are actively searching for<br><br>Keep it simple, specific, and human."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Help me get clear on who I\'m talking to this week.\n\nMy business: [what you do]\nWho I help: [describe]\nWhat I sell: [offer]\nThis week\'s focus: [topic or offer]\n\nGive me:\n1) A one-liner: I help ___ who want ___ but ___\n2) 3 pain points they feel RIGHT NOW this week\n3) 3 desires they are actively searching for\n\nKeep it simple, specific, and human.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Help me get clear on who I'm talking to this week. My business: AI systems coaching for moms. Who I help: ambitious moms in business. What I sell: the Time-Savvy Mom Lounge at $77/month. This week's focus: getting time back using AI. Give me a one-liner, 3 pain points they feel right now, and 3 desires they're actively searching for."</div>
+      </div>
+
+      <div class="card-label" style="margin-top:20px">Your WHO this week</div>
+      <textarea class="write-box" placeholder="I help ___ who want ___ but ___"></textarea>
+      <textarea class="write-box" placeholder="Their #1 struggle right now is..."></textarea>
+      <textarea class="write-box" placeholder="My CTA this week is..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 2 — Pick Your Mother Content Topic</div>
+      <h3>One big topic that feeds everything else all week</h3>
+      <p>Your mother content is the one idea your whole week of content comes from. Pick a question your ideal client is actively asking right now — something she'd type into Google or search on Pinterest.</p>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Topic Finder Prompt</div>
+        <div class="prompt-text">"Help me find the best mother content topic for this week.<br><br>My audience: <span class="placeholder">[who]</span><br>Their #1 struggle: <span class="placeholder">[struggle]</span><br>Their desired result: <span class="placeholder">[result]</span><br>My offer + CTA: <span class="placeholder">[offer + CTA]</span><br><br>Give me:<br>1) 5 questions my ideal client is actively searching for right now<br>2) Pick the BEST ONE for this week — highest impact + most likely to lead to my CTA<br>3) Tell me why you picked it<br><br>Use their words, not industry jargon."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Help me find the best mother content topic for this week.\n\nMy audience: [who]\nTheir #1 struggle: [struggle]\nTheir desired result: [result]\nMy offer + CTA: [offer + CTA]\n\nGive me:\n1) 5 questions my ideal client is actively searching for right now\n2) Pick the BEST ONE for this week — highest impact + most likely to lead to my CTA\n3) Tell me why you picked it\n\nUse their words, not industry jargon.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Help me find the best mother content topic for this week. My audience is ambitious moms in business who are overwhelmed and behind. Their #1 struggle is doing everything manually and running out of time. Their desired result is getting hours back every week without burning out. My offer is the Time-Savvy Mom Lounge — comment LOUNGE to join. Give me 5 questions they're actively searching for and pick the best one for this week."</div>
+      </div>
+
+      <textarea class="write-box" placeholder="My mother content topic this week is..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 3 — Build the Weekly Framework</div>
+      <h3>Five days of content from one topic</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Weekly Framework Prompt — Use Every Monday</div>
+        <div class="prompt-text">"Build a 5-day content plan for <span class="placeholder">[Instagram / Facebook / both]</span>.<br><br>Mother content topic: <span class="placeholder">[YOUR TOPIC THIS WEEK]</span><br>Audience: <span class="placeholder">[describe your ideal client]</span><br>CTA: <span class="placeholder">[what you want them to do]</span><br><br>5 days:<br>Monday = Educational<br>Tuesday = Story or personal<br>Wednesday = Engagement question<br>Thursday = Sell or offer<br>Friday = Win or behind the scenes<br><br>For each day give me: hook, main point, and CTA."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Build a 5-day content plan for [Instagram / Facebook / both].\n\nMother content topic: [YOUR TOPIC THIS WEEK]\nAudience: [describe your ideal client]\nCTA: [what you want them to do]\n\n5 days:\nMonday = Educational\nTuesday = Story or personal\nWednesday = Engagement question\nThursday = Sell or offer\nFriday = Win or behind the scenes\n\nFor each day give me: hook, main point, and CTA.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Build a 5-day content plan for Instagram and Facebook. Mother content topic: why busy moms keep running out of time (and it has nothing to do with discipline). Audience: ambitious moms in business who are overwhelmed and behind on their goals. CTA: comment LOUNGE. Monday = Educational, Tuesday = Story, Wednesday = Engagement, Thursday = Sell, Friday = Win. Give me hook, main point, and CTA for each day."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 4 — Build the Repurpose Kit</div>
+      <h3>Turn one topic into content for every format</h3>
+      <p>One mother content topic should give you enough content for the whole week across reels, carousels, stories, and email. This prompt does it all at once.</p>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Full Repurpose Kit Prompt</div>
+        <div class="prompt-text">"Take this mother content topic and repurpose it into a full week content kit.<br><br>Topic: <span class="placeholder">[your topic]</span><br>Audience: <span class="placeholder">[describe]</span><br>CTA: <span class="placeholder">[your CTA]</span><br>Voice: <span class="placeholder">[describe your tone]</span><br><br>Give me:<br>1) 6 reel hooks with 30-45 second scripts<br>2) 2 carousel outlines (7-10 slides each)<br>3) 3 short post drafts (100-180 words each)<br>4) 5 story prompts<br>5) 3 email subject lines<br><br>Keep everything punchy, non-cringey, and on brand."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Take this mother content topic and repurpose it into a full week content kit.\n\nTopic: [your topic]\nAudience: [describe]\nCTA: [your CTA]\nVoice: [describe your tone]\n\nGive me:\n1) 6 reel hooks with 30-45 second scripts\n2) 2 carousel outlines (7-10 slides each)\n3) 3 short post drafts (100-180 words each)\n4) 5 story prompts\n5) 3 email subject lines\n\nKeep everything punchy, non-cringey, and on brand.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Take this mother content topic and repurpose it into a full week content kit. Topic: why busy moms keep running out of time and it has nothing to do with discipline. Audience: ambitious moms in business who are overwhelmed and behind. CTA: comment LOUNGE. Voice: direct, warm, a little sassy — like a smart friend who tells it straight. Give me 6 reel hooks with scripts, 2 carousel outlines, 3 short posts, 5 story prompts, and 3 email subject lines."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 5 — Make It Reusable</div>
+      <h3>Save your prompt stack so you never start from scratch</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Prompt Stack Builder</div>
+        <div class="prompt-text">"Turn the weekly framework and repurpose kit prompts into reusable templates I can use every single Monday. Replace all specific topics, offers, and details with <span class="placeholder">[PLACEHOLDER]</span> labels so I can swap them out each week. Format each prompt separately so I can copy and paste individually."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Turn the weekly framework and repurpose kit prompts into reusable templates I can use every single Monday. Replace all specific topics, offers, and details with [PLACEHOLDER] labels so I can swap them out each week. Format each prompt separately so I can copy and paste individually.')">Copy Template</button>
+      </div>
+
+      <div class="info-box">
+        <strong>Save it somewhere you'll actually use it.</strong> Google Doc, Notes app, or paste it into the Lounge. Every Monday: open it, swap in your topic, run the prompts. Done in under 15 minutes.
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE IT -->
+  <div class="section" id="createit">
+    <div class="section-header">
+      <h2>Create It — Write It. Design It. Post It.</h2>
+      <p>This is your simple content creation workflow — from blank page to posted in the least amount of steps possible.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Simple Order</div>
+      <h3>Always do it in this sequence</h3>
+      <ul class="checklist">
+        <li><strong style="color:var(--gold-light);margin-right:6px">1. Write it first</strong> Use AI to write the caption, script, or post copy before you open any design tool</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">2. Design it second</strong> Open Canva, pick a template, drop in your text</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">3. Add your image</strong> Your face, a lifestyle photo, or an AI-generated image</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">4. Download and post</strong> Done. Move on.</li>
+      </ul>
+      <div class="info-box">
+        <strong>The rule:</strong> Never open Canva before you have your copy. Designing before writing is how you spend 2 hours on a graphic and still have nothing to say.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 1 — Write It</div>
+      <h3>Use AI to write your content first</h3>
+      <p>Go to the Brief AI tab and use the Brief Formula prompt to write your caption, script, or post. Come back here once you have your copy ready to design.</p>
+
+      <div class="info-box">
+        <strong>For Reels and video:</strong> Ask AI to write a full script with a hook, 3 main points, and a CTA. Keep it under 60 seconds when spoken out loud — that's roughly 130-150 words.<br><br>
+        <strong>For carousels:</strong> Ask AI for a slide-by-slide outline. Slide 1 = hook, Slides 2-8 = one point each, Last slide = CTA.<br><br>
+        <strong>For static posts:</strong> Use the Brief Formula to get 3 caption options. Pick the one that sounds most like you.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 2 — Design It</div>
+      <h3>Your design toolkit — simple and fast</h3>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Canva</strong> — your main design tool for everything. Use it for Reel covers, carousels, story graphics, and quote posts. Pick a template that matches your brand colors and drop your text in. Don't redesign from scratch every time — save your branded templates and reuse them.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Canva AI Image Generator</strong> — inside Canva under Apps → Text to Image. Use it when you need a custom lifestyle image that doesn't exist as a stock photo. Great for mood images, abstract concepts, and background visuals.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Adobe Firefly</strong> — firefly.adobe.com — free AI image generator. Better for photorealistic images. Great for creating images of people, spaces, and products that match a specific aesthetic.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>ChatGPT image generation</strong> — if you have ChatGPT Plus, use it for highly specific image prompts. Good for branded visuals and promotional graphics.</div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px">
+        <strong>Fastest Canva workflow:</strong> Search for a template in your niche → swap out the text → change colors to match your brand → done. A good carousel takes under 10 minutes once your copy is written.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 3 — Add Your Image</div>
+      <h3>What works best and when to use it</h3>
+
+      <ul class="checklist">
+        <li><strong style="color:var(--gold-light);margin-right:6px">Your face</strong> Always the most powerful option. Real photos of you stop the scroll better than any graphic. Even iPhone photos work with decent lighting.</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">Lifestyle photos</strong> Photos of your workspace, coffee, planner, or daily life. Relatable and easy to batch shoot in 10 minutes.</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">AI generated images</strong> Use when you need a specific visual that doesn't exist as a stock photo. Good for abstract concepts, mood images, and branded backgrounds.</li>
+        <li><strong style="color:var(--gold-light);margin-right:6px">Text-only graphics</strong> A bold quote or hook on a branded background. Simple, fast, and performs well for shareable content.</li>
+      </ul>
+
+      <div class="prompt-box">
+        <div class="prompt-label">AI Image Prompt Template</div>
+        <div class="prompt-text">"Create a <span class="placeholder">[photorealistic / illustrated / abstract]</span> image of <span class="placeholder">[describe the scene or subject]</span>. Style: <span class="placeholder">[luxe / minimal / warm / bold]</span>. Color palette: <span class="placeholder">[your brand colors]</span>. Mood: <span class="placeholder">[describe the feeling]</span>. No text in the image."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Create a [photorealistic / illustrated / abstract] image of [describe the scene or subject]. Style: [luxe / minimal / warm / bold]. Color palette: [your brand colors]. Mood: [describe the feeling]. No text in the image.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Create a photorealistic image of a stylish woman working on a laptop in a luxe home office setting. Style: rockstar luxe. Color palette: deep purple, gold, and black. Mood: powerful, calm, and in control. No text in the image."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 4 — Format for Each Platform</div>
+      <h3>Size and format guide — get it right before you post</h3>
+
+      <table class="compare-table">
+        <tr>
+          <th>Format</th>
+          <th>Size</th>
+          <th>Best For</th>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Instagram Reel</strong></td>
+          <td>1080 x 1920px (9:16)</td>
+          <td>Video content, talking to camera, demos</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Instagram Post</strong></td>
+          <td>1080 x 1080px (1:1)</td>
+          <td>Static graphics, quotes, carousels</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Instagram Story</strong></td>
+          <td>1080 x 1920px (9:16)</td>
+          <td>Polls, links, behind the scenes</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Facebook Post</strong></td>
+          <td>1200 x 630px</td>
+          <td>Link posts, announcements, longer captions</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Facebook Reel</strong></td>
+          <td>1080 x 1920px (9:16)</td>
+          <td>Same video as Instagram Reel — cross post it</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold-light)">Pinterest Pin</strong></td>
+          <td>1000 x 1500px (2:3)</td>
+          <td>Blog content, tips, guides, lead magnets</td>
+        </tr>
+      </table>
+
+      <div class="info-box">
+        <strong>Cross-posting tip:</strong> Your Instagram Reel is the same size as your Facebook Reel and TikTok. Film once, post everywhere. Download without the watermark from Instagram before cross-posting.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Step 5 — Batch It</div>
+      <h3>Create a week of content in one sitting</h3>
+      <p>Batching is how you stop creating content reactively. Set aside one block of time — 60 to 90 minutes — and create everything for the week at once.</p>
+
+      <ul class="checklist">
+        <li>Run your WHO prompt and pick your mother content topic first</li>
+        <li>Use the repurpose kit prompt to get all your copy in one go</li>
+        <li>Open Canva and create all five graphics back to back — same template, different text</li>
+        <li>Add images or photos to each one</li>
+        <li>Download everything and schedule it using Meta Business Suite — free, built into Facebook</li>
+      </ul>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Batch Content Prompt</div>
+        <div class="prompt-text">"I have <span class="placeholder">[60 / 90]</span> minutes to batch create my content for the week. My topic is <span class="placeholder">[topic]</span>. My audience is <span class="placeholder">[describe]</span>. My CTA is <span class="placeholder">[CTA]</span>. My voice is <span class="placeholder">[tone]</span>.<br><br>Give me everything I need in one go:<br>1) 5 captions — one per day Mon-Fri<br>2) 6 reel hooks I can film back to back<br>3) 1 email for the week<br>4) 5 story prompts<br><br>Format it so I can copy each piece individually and go straight into Canva."</div>
+        <button class="copy-btn" onclick="copyText(this, 'I have [60 / 90] minutes to batch create my content for the week. My topic is [topic]. My audience is [describe]. My CTA is [CTA]. My voice is [tone].\n\nGive me everything I need in one go:\n1) 5 captions — one per day Mon-Fri\n2) 6 reel hooks I can film back to back\n3) 1 email for the week\n4) 5 story prompts\n\nFormat it so I can copy each piece individually and go straight into Canva.')">Copy Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOT SEATS -->
+  <div class="section" id="hotseats">
+    <div class="section-header">
+      <h2>Hot Seat Fix-It Formula</h2>
+      <p>Stuck on something? Use this prompt to bring any problem to AI and get a real answer fast.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Fix-It Prompt</div>
+      <h3>Use this for any problem — content, business, systems, all of it</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-label">Your Hot Seat Prompt</div>
+        <div class="prompt-text">"Here's my situation: <span class="placeholder">[describe the problem clearly]</span>. I am a <span class="placeholder">[type of business owner]</span>. My audience is <span class="placeholder">[describe]</span>. My voice is <span class="placeholder">[describe your tone]</span>. Help me solve this using AI right now and give me something I can actually use today — not theory, something done."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Here\'s my situation: [describe the problem clearly]. I am a [type of business owner]. My audience is [describe]. My voice is [describe your tone]. Help me solve this using AI right now and give me something I can actually use today — not theory, something done.')">Copy Template</button>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">✦ Example — Filled In</div>
+        <div class="example-text">"Here's my situation: I have a workshop next week and I have no idea how to write a follow-up email sequence after it. I am a systems coach for moms in business. My audience is ambitious moms who are overwhelmed and behind on their goals. My voice is direct, warm, and a little sassy. Help me solve this using AI right now and give me something I can actually use today."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Your Problem This Week</div>
+      <h3>Write it out before you bring it to AI</h3>
+      <p>Getting clear on the problem before you prompt makes the output 10x better.</p>
+      <textarea class="write-box" placeholder="The thing I'm most stuck on right now is..."></textarea>
+      <textarea class="write-box" placeholder="What I actually need help with is..."></textarea>
+      <textarea class="write-box" placeholder="The result I want to walk away with is..."></textarea>
+    </div>
+  </div>
+
+  <!-- ALL PROMPTS -->
+  <div class="section" id="allprompts">
+    <div class="section-header">
+      <h2>All Prompt Templates</h2>
+      <p>Every prompt from this workbook in one place. Copy. Fill in the blanks. Use.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">1 — The Brief Formula</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Caption / Post / Content Brief</div>
+        <div class="prompt-text">"Write me a <span class="placeholder">[type of content]</span> for <span class="placeholder">[ideal client]</span> who feel <span class="placeholder">[pain point]</span>. I want her to feel <span class="placeholder">[emotion]</span> and then <span class="placeholder">[CTA]</span>. My voice is <span class="placeholder">[tone in 3 words]</span>. Give me <span class="placeholder">[format]</span>."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Write me a [type of content] for [ideal client] who feel [pain point]. I want her to feel [emotion] and then [CTA]. My voice is [tone in 3 words]. Give me [format].')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">2 — Build a Digital Product</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Artifact Build Prompt</div>
+        <div class="prompt-text">"Create a beautiful interactive HTML <span class="placeholder">[checklist / guide / resource]</span> called <span class="placeholder">[name]</span> for <span class="placeholder">[audience]</span>. Include <span class="placeholder">[number]</span> <span class="placeholder">[prompts / tips / steps]</span> to help them <span class="placeholder">[result]</span>. Make it visually stunning — <span class="placeholder">[colors and style]</span>. Add <span class="placeholder">[interactive elements]</span>. Footer: <span class="placeholder">[your name and brand]</span>."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Create a beautiful interactive HTML [checklist / guide / resource] called [name] for [audience]. Include [number] [prompts / tips / steps] to help them [result]. Make it visually stunning — [colors and style]. Add [interactive elements]. Footer: [your name and brand].')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">3 — Weekly Content Framework</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Use Every Monday</div>
+        <div class="prompt-text">"Build a reusable weekly content framework for <span class="placeholder">[platforms]</span>. Topic: <span class="placeholder">[your topic]</span>. Audience: <span class="placeholder">[describe]</span>. 5 days: Monday = Educational, Tuesday = Story, Wednesday = Engagement, Thursday = Sell, Friday = Win. Give me a hook, main point, and CTA for each day."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Build a reusable weekly content framework for [platforms]. Topic: [your topic]. Audience: [describe]. 5 days: Monday = Educational, Tuesday = Story, Wednesday = Engagement, Thursday = Sell, Friday = Win. Give me a hook, main point, and CTA for each day.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">4 — Make It Reusable</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Prompt Stack Builder</div>
+        <div class="prompt-text">"Turn each of those 5 days into a reusable prompt template. Replace the specific topic with <span class="placeholder">[YOUR TOPIC THIS WEEK]</span> as a placeholder. Format each one so I can copy and paste it individually every Monday."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Turn each of those 5 days into a reusable prompt template. Replace the specific topic with [YOUR TOPIC THIS WEEK] as a placeholder. Format each one so I can copy and paste it individually every Monday.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">5 — Repurpose for Email</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Email Repurpose</div>
+        <div class="prompt-text">"Take <span class="placeholder">[day]</span>'s post and rewrite it as a short punchy email. Subject line + under 200 words + CTA to <span class="placeholder">[offer]</span>. Personal tone — talking to one person."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Take [day]\'s post and rewrite it as a short punchy email. Subject line + under 200 words + CTA to [offer]. Personal tone — talking to one person.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">6 — Hot Seat Fix-It</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Solve Any Problem Fast</div>
+        <div class="prompt-text">"Here's my situation: <span class="placeholder">[problem]</span>. I am a <span class="placeholder">[business type]</span>. My audience is <span class="placeholder">[describe]</span>. My voice is <span class="placeholder">[tone]</span>. Help me solve this using AI right now — give me something I can actually use today."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Here\'s my situation: [problem]. I am a [business type]. My audience is [describe]. My voice is [tone]. Help me solve this using AI right now — give me something I can actually use today.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">7 — WHO Clarity</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Define Your Person Before You Create</div>
+        <div class="prompt-text">"Help me get clear on who I'm talking to this week. My business: <span class="placeholder">[what you do]</span>. Who I help: <span class="placeholder">[describe]</span>. What I sell: <span class="placeholder">[offer]</span>. This week's focus: <span class="placeholder">[topic]</span>. Give me: 1) I help ___ who want ___ but ___ 2) 3 pain points they feel right now 3) 3 desires they're actively searching for. Keep it simple, specific, and human."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Help me get clear on who I\'m talking to this week. My business: [what you do]. Who I help: [describe]. What I sell: [offer]. This week\'s focus: [topic]. Give me: 1) I help ___ who want ___ but ___ 2) 3 pain points they feel right now 3) 3 desires they\'re actively searching for. Keep it simple, specific, and human.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">8 — Mother Content Topic Finder</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Find the Best Topic for the Week</div>
+        <div class="prompt-text">"Help me find the best mother content topic for this week. My audience: <span class="placeholder">[who]</span>. Their #1 struggle: <span class="placeholder">[struggle]</span>. Their desired result: <span class="placeholder">[result]</span>. My offer + CTA: <span class="placeholder">[offer + CTA]</span>. Give me: 1) 5 questions my ideal client is actively searching for 2) Pick the BEST ONE — highest impact + most likely to lead to my CTA 3) Tell me why. Use their words, not jargon."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Help me find the best mother content topic for this week. My audience: [who]. Their #1 struggle: [struggle]. Their desired result: [result]. My offer + CTA: [offer + CTA]. Give me: 1) 5 questions my ideal client is actively searching for 2) Pick the BEST ONE — highest impact + most likely to lead to my CTA 3) Tell me why. Use their words, not jargon.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">9 — Full Repurpose Kit</div>
+      <div class="prompt-box">
+        <div class="prompt-label">One Topic. Everything You Need for the Week.</div>
+        <div class="prompt-text">"Take this mother content topic and repurpose it into a full week content kit. Topic: <span class="placeholder">[topic]</span>. Audience: <span class="placeholder">[describe]</span>. CTA: <span class="placeholder">[CTA]</span>. Voice: <span class="placeholder">[tone]</span>. Give me: 1) 6 reel hooks with 30-45 sec scripts 2) 2 carousel outlines (7-10 slides) 3) 3 short post drafts (100-180 words) 4) 5 story prompts 5) 3 email subject lines. Keep it punchy and non-cringey."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Take this mother content topic and repurpose it into a full week content kit. Topic: [topic]. Audience: [describe]. CTA: [CTA]. Voice: [tone]. Give me: 1) 6 reel hooks with 30-45 sec scripts 2) 2 carousel outlines (7-10 slides) 3) 3 short post drafts (100-180 words) 4) 5 story prompts 5) 3 email subject lines. Keep it punchy and non-cringey.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">10 — AI Image Generator</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Create a Custom Image for Your Content</div>
+        <div class="prompt-text">"Create a <span class="placeholder">[photorealistic / illustrated / abstract]</span> image of <span class="placeholder">[describe the scene]</span>. Style: <span class="placeholder">[luxe / minimal / warm / bold]</span>. Color palette: <span class="placeholder">[your brand colors]</span>. Mood: <span class="placeholder">[describe the feeling]</span>. No text in the image."</div>
+        <button class="copy-btn" onclick="copyText(this, 'Create a [photorealistic / illustrated / abstract] image of [describe the scene]. Style: [luxe / minimal / warm / bold]. Color palette: [your brand colors]. Mood: [describe the feeling]. No text in the image.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">11 — Batch Content in 90 Minutes</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Create a Full Week of Content in One Sitting</div>
+        <div class="prompt-text">"I have <span class="placeholder">[60 / 90]</span> minutes to batch create my content. My topic: <span class="placeholder">[topic]</span>. Audience: <span class="placeholder">[describe]</span>. CTA: <span class="placeholder">[CTA]</span>. Voice: <span class="placeholder">[tone]</span>. Give me everything in one go: 1) 5 captions Mon-Fri 2) 6 reel hooks I can film back to back 3) 1 email for the week 4) 5 story prompts. Format it so I can copy each piece individually."</div>
+        <button class="copy-btn" onclick="copyText(this, 'I have [60 / 90] minutes to batch create my content. My topic: [topic]. Audience: [describe]. CTA: [CTA]. Voice: [tone]. Give me everything in one go: 1) 5 captions Mon-Fri 2) 6 reel hooks I can film back to back 3) 1 email for the week 4) 5 story prompts. Format it so I can copy each piece individually.')">Copy</button>
+      </div>
+    </div>
+
+    <div class="tagline">
+      <p>Your goals are rockstar size. Your systems should be too.</p>
+      <small>Time-Savvy Mom Lounge · timesavvysystems.com</small>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy Template' in btn.textContent ? 'Copy Template' : 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
